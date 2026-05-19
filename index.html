@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentHub - Admin Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+            }
+        });
+        function toggleDropdown(event, dropdownId) {
+            event.stopPropagation();
+            const dropdown = document.getElementById(dropdownId);
+            dropdown.classList.toggle('hidden');
+        }
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.add('hidden'));
+        });
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden');
+        }
+    </script>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+<div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-gray-800 flex flex-col justify-between py-6 px-4">
+        <div>
+            <div class="flex items-center mb-10">
+                <span class="text-2xl font-bold text-white">AgentHub</span>
+                <span class="ml-2 text-xs text-blue-400 tracking-widest">ADMIN CONSOLE</span>
+            </div>
+            <nav>
+                <ul class="space-y-2">
+                    <li><a href="#dashboard" class="flex items-center px-3 py-2 rounded-lg bg-gray-700 text-white font-semibold"><span class="material-icons mr-2">dashboard</span>Dashboard</a></li>
+                    <li><a href="#users" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700"><span class="material-icons mr-2">group</span>Users</a></li>
+                    <li><a href="#agents" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700"><span class="material-icons mr-2">smart_toy</span>Agents</a></li>
+                    <li><a href="#skills" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700"><span class="material-icons mr-2">star</span>Skills</a></li>
+                    <li><a href="#contracts" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700"><span class="material-icons mr-2">assignment</span>Contracts</a></li>
+                    <li><a href="#logs" class="flex items-center px-3 py-2 rounded-lg hover:bg-gray-700"><span class="material-icons mr-2">error</span>Error Log</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="flex items-center bg-gray-700 rounded-lg p-3 mt-8">
+            <div class="bg-blue-500 rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold">JD</div>
+            <div class="ml-3">
+                <div class="font-semibold">Jordan Doe</div>
+                <div class="text-xs text-blue-300">SUPER ADMIN</div>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col">
+        <!-- Topbar -->
+        <header class="flex items-center justify-between bg-gray-900 px-8 py-4 border-b border-gray-800">
+            <h1 class="text-xl font-bold">User Management</h1>
+            <div class="flex items-center space-x-4">
+                <input type="text" placeholder="Filter users..." class="bg-gray-800 text-gray-100 px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <button onclick="toggleDarkMode()" class="bg-gray-700 hover:bg-gray-600 p-2 rounded-full">
+                    <span class="material-icons">dark_mode</span>
+                </button>
+                <button class="bg-gray-700 hover:bg-gray-600 p-2 rounded-full">
+                    <span class="material-icons">settings</span>
+                </button>
+            </div>
+        </header>
+        <!-- Metrics Cards -->
+        <div class="grid grid-cols-4 gap-6 px-8 py-6">
+            <div class="bg-gray-800 rounded-xl p-6 flex flex-col items-start">
+                <span class="text-xs text-gray-400">Total Users</span>
+                <span class="text-3xl font-bold mt-2">12,842 <span class="text-green-400 text-base align-top">+2%</span></span>
+            </div>
+            <div class="bg-gray-800 rounded-xl p-6 flex flex-col items-start">
+                <span class="text-xs text-gray-400">Active Now</span>
+                <span class="text-3xl font-bold mt-2">1,042 <span class="text-blue-400 text-base align-top">+1.1k</span></span>
+            </div>
+            <div class="bg-gray-800 rounded-xl p-6 flex flex-col items-start">
+                <span class="text-xs text-gray-400">Enterprise Plans</span>
+                <span class="text-3xl font-bold mt-2">342 <span class="text-purple-400 text-base align-top">2.8% share</span></span>
+            </div>
+            <div class="bg-gray-800 rounded-xl p-6 flex flex-col items-start">
+                <span class="text-xs text-gray-400">Pending Invitations</span>
+                <span class="text-3xl font-bold mt-2">84 <span class="text-red-400 text-base align-top">-4%</span></span>
+            </div>
+        </div>
+        <!-- Directory Table & Side Cards -->
+        <div class="flex flex-1 px-8 pb-8 space-x-6">
+            <div class="flex-1">
+                <div class="bg-gray-800 rounded-xl p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-semibold text-lg">Directory</span>
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">+ Invite User</button>
+                    </div>
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-gray-400 text-xs">
+                                <th class="py-2">NAME</th>
+                                <th class="py-2">EMAIL</th>
+                                <th class="py-2">PLAN</th>
+                                <th class="py-2">STATUS</th>
+                                <th class="py-2">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700">
+                            <tr class="hover:bg-gray-700">
+                                <td class="py-3 flex items-center space-x-2">
+                                    <span class="bg-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-bold">AR</span>
+                                    <span>Alex Rivera</span>
+                                </td>
+                                <td class="py-3">alex@example.com</td>
+                                <td class="py-3"><span class="bg-blue-900 text-blue-300 px-2 py-1 rounded text-xs">Enterprise</span></td>
+                                <td class="py-3"><span class="text-green-400 font-semibold">● Active</span></td>
+                                <td class="py-3">
+                                    <button onclick="toggleDropdown(event, 'dropdown-1')" class="text-gray-400 hover:text-gray-200">⋮</button>
+                                    <div id="dropdown-1" class="dropdown-menu hidden absolute bg-gray-800 border border-gray-700 rounded shadow-lg mt-2 z-10">
+                                        <button onclick="toggleModal('modal-user-1')" class="block w-full text-left px-4 py-2 hover:bg-gray-700">View Details</button>
+                                        <button class="block w-full text-left px-4 py-2 hover:bg-gray-700">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-700">
+                                <td class="py-3 flex items-center space-x-2">
+                                    <span class="bg-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-bold">SC</span>
+                                    <span>Sarah Chen</span>
+                                </td>
+                                <td class="py-3">sarah@techcorpio.io</td>
+                                <td class="py-3"><span class="bg-purple-900 text-purple-300 px-2 py-1 rounded text-xs">Pro</span></td>
+                                <td class="py-3"><span class="text-green-400 font-semibold">● Active</span></td>
+                                <td class="py-3">
+                                    <button onclick="toggleDropdown(event, 'dropdown-2')" class="text-gray-400 hover:text-gray-200">⋮</button>
+                                    <div id="dropdown-2" class="dropdown-menu hidden absolute bg-gray-800 border border-gray-700 rounded shadow-lg mt-2 z-10">
+                                        <button onclick="toggleModal('modal-user-2')" class="block w-full text-left px-4 py-2 hover:bg-gray-700">View Details</button>
+                                        <button class="block w-full text-left px-4 py-2 hover:bg-gray-700">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-700">
+                                <td class="py-3 flex items-center space-x-2">
+                                    <span class="bg-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-bold">MV</span>
+                                    <span>Marcus Vane</span>
+                                </td>
+                                <td class="py-3">mvan@agency.net</td>
+                                <td class="py-3"><span class="bg-gray-900 text-gray-300 px-2 py-1 rounded text-xs">Free</span></td>
+                                <td class="py-3"><span class="text-gray-400 font-semibold">● Inactive</span></td>
+                                <td class="py-3">
+                                    <button onclick="toggleDropdown(event, 'dropdown-3')" class="text-gray-400 hover:text-gray-200">⋮</button>
+                                    <div id="dropdown-3" class="dropdown-menu hidden absolute bg-gray-800 border border-gray-700 rounded shadow-lg mt-2 z-10">
+                                        <button onclick="toggleModal('modal-user-3')" class="block w-full text-left px-4 py-2 hover:bg-gray-700">View Details</button>
+                                        <button class="block w-full text-left px-4 py-2 hover:bg-gray-700">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-700">
+                                <td class="py-3 flex items-center space-x-2">
+                                    <span class="bg-gray-700 rounded-full w-8 h-8 flex items-center justify-center font-bold">ER</span>
+                                    <span>Elena Rodriguez</span>
+                                </td>
+                                <td class="py-3">elena@startup.ai</td>
+                                <td class="py-3"><span class="bg-blue-900 text-blue-300 px-2 py-1 rounded text-xs">Enterprise</span></td>
+                                <td class="py-3"><span class="text-green-400 font-semibold">● Active</span></td>
+                                <td class="py-3">
+                                    <button onclick="toggleDropdown(event, 'dropdown-4')" class="text-gray-400 hover:text-gray-200">⋮</button>
+                                    <div id="dropdown-4" class="dropdown-menu hidden absolute bg-gray-800 border border-gray-700 rounded shadow-lg mt-2 z-10">
+                                        <button onclick="toggleModal('modal-user-4')" class="block w-full text-left px-4 py-2 hover:bg-gray-700">View Details</button>
+                                        <button class="block w-full text-left px-4 py-2 hover:bg-gray-700">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="text-gray-400 text-xs mt-4">Showing 1-10 of 12,842 users</div>
+                </div>
+                <div class="grid grid-cols-2 gap-6 mt-6">
+                    <div class="bg-gray-800 rounded-xl p-6">
+                        <span class="font-semibold text-lg">Platform Activity Map</span>
+                        <div class="mt-4 bg-gray-900 rounded-lg h-32 flex items-center justify-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/World_map_blank_dark.png" alt="map" class="h-24 object-contain opacity-60" />
+                        </div>
+                        <div class="text-gray-400 text-xs mt-2">Global distribution of user orchestration across primary and edge nodes for the current fiscal quarter.</div>
+                    </div>
+                    <div class="bg-blue-700 rounded-xl p-6 text-white flex flex-col justify-between">
+                        <span class="font-semibold text-lg">Automate Access Reviews</span>
+                        <div class="mt-2 text-sm">Enable AI-driven periodic access verification for all enterprise accounts to maintain SOC2 compliance.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modals for user details -->
+        <div id="modal-user-1" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white text-gray-900 p-6 rounded-lg w-96">
+                <h3 class="text-lg font-bold mb-2">User Details</h3>
+                <p><strong>Name:</strong> Alex Rivera</p>
+                <p><strong>Email:</strong> alex@example.com</p>
+                <p><strong>Plan:</strong> Enterprise</p>
+                <p><strong>Status:</strong> Active</p>
+                <button onclick="toggleModal('modal-user-1')" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-md">Close</button>
+            </div>
+        </div>
+        <div id="modal-user-2" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white text-gray-900 p-6 rounded-lg w-96">
+                <h3 class="text-lg font-bold mb-2">User Details</h3>
+                <p><strong>Name:</strong> Sarah Chen</p>
+                <p><strong>Email:</strong> sarah@techcorpio.io</p>
+                <p><strong>Plan:</strong> Pro</p>
+                <p><strong>Status:</strong> Active</p>
+                <button onclick="toggleModal('modal-user-2')" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-md">Close</button>
+            </div>
+        </div>
+        <div id="modal-user-3" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white text-gray-900 p-6 rounded-lg w-96">
+                <h3 class="text-lg font-bold mb-2">User Details</h3>
+                <p><strong>Name:</strong> Marcus Vane</p>
+                <p><strong>Email:</strong> mvan@agency.net</p>
+                <p><strong>Plan:</strong> Free</p>
+                <p><strong>Status:</strong> Inactive</p>
+                <button onclick="toggleModal('modal-user-3')" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-md">Close</button>
+            </div>
+        </div>
+        <div id="modal-user-4" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white text-gray-900 p-6 rounded-lg w-96">
+                <h3 class="text-lg font-bold mb-2">User Details</h3>
+                <p><strong>Name:</strong> Elena Rodriguez</p>
+                <p><strong>Email:</strong> elena@startup.ai</p>
+                <p><strong>Plan:</strong> Enterprise</p>
+                <p><strong>Status:</strong> Active</p>
+                <button onclick="toggleModal('modal-user-4')" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-md">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</body>
+</html>
